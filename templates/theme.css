@@ -1,0 +1,45 @@
+/* Better UI · theme tokens
+ *
+ * Neutral defaults. Override per-project by editing pages/_shared/theme.css
+ * directly, or by lifting your prototype's <style> block into this file.
+ */
+
+:root {
+  --bg: #fafaf7;
+  --ink: #15110b;
+  --muted: #6b6555;
+  --accent: #8a6b3a;
+  --hairline: rgba(0, 0, 0, 0.08);
+
+  --display: "Newsreader", "Iowan Old Style", "Charter", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

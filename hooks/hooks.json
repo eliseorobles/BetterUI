@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$(jq -r '.tool_input.file_path // empty'); case \"$p\" in *pages/_shared/jsx/*.jsx) [ -f better-ui.config.json ] && node \"${CLAUDE_PLUGIN_ROOT}/scripts/build-pages.mjs\" --quiet || true ;; esac"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f better-ui.config.json ] && echo '→ Better UI project detected. Try /better-ui:build, /better-ui:capture, or /better-ui:bootstrap to refresh.' || true"
+          }
+        ]
+      }
+    ]
+  }
+}

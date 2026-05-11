@@ -1,0 +1,10 @@
+{
+  "name": "better-ui",
+  "description": "Turn any React/JSX prototype into deck-ready demo screens. Real interactive HTML composited on top of AI-generated ambient backdrops via gpt-image-2.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Eliseo Robles",
+    "email": "eliseo@roblesconsultingllc.com"
+  },
+  "license": "MIT"
+}

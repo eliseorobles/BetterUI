@@ -1,0 +1,30 @@
+{
+  "name": "better-ui",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Claude Code plugin: turn React/JSX prototypes into deck-ready demo screens with AI-generated ambient backdrops.",
+  "license": "MIT",
+  "author": {
+    "name": "Eliseo Robles",
+    "email": "eliseo@roblesconsultingllc.com"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "extract": "node scripts/extract-bundle.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "capture": "node scripts/capture-screens.mjs",
+    "improve": "node scripts/improve-screens.mjs",
+    "plates": "node scripts/bg-plates.mjs",
+    "index": "node scripts/build-index.mjs",
+    "final": "node scripts/capture-final.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

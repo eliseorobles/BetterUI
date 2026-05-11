@@ -1,0 +1,40 @@
+{
+  "$schema": "https://better-ui.dev/schema/v1.json",
+  "schemaVersion": 1,
+  "projectName": "My Demo",
+  "prototype": "./MY-PROTO.html",
+  "viewport": { "width": 1536, "height": 1024, "deviceScaleFactor": 2 },
+  "image": {
+    "model": "gpt-image-2",
+    "size": "1536x1024",
+    "quality": "medium",
+    "delayMs": 13000,
+    "estimatedCostPerImageUsd": 0.04
+  },
+  "server": { "port": 8765, "host": "127.0.0.1" },
+  "backdrop": { "opacity": 0.55, "saturation": 0.85 },
+  "style": {
+    "preamble": "PASTE OR LET bu-configurer DERIVE A PER-PROJECT STYLE PREAMBLE HERE",
+    "stripPrompt": "PASTE THE STRIP-UI PROMPT HERE (or leave null to use the plugin template)"
+  },
+  "flows": {
+    "buyer": {
+      "label": "Buyer",
+      "jsxModule": "pages/_shared/jsx/buyer.jsx",
+      "topMenu": ["Home", "Browse", "Activity", "Account"],
+      "screens": [
+        {
+          "step": "today",
+          "component": "BuyerToday",
+          "props": "go={ctx.go} setActiveDrop={ctx.setActiveDrop}",
+          "label": "Today",
+          "hint": ""
+        }
+      ]
+    }
+  },
+  "consistency": {
+    "requirePageShell": true,
+    "forbidImprovedAsImg": true
+  }
+}

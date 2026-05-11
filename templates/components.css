@@ -1,0 +1,117 @@
+/* Better UI · structural components
+ *
+ * The shell pieces every generated page relies on. Keep these tokenized
+ * via var(--…) so a single theme.css change re-skins everything.
+ */
+
+/* Backdrop layer — AI-generated ambient plate sits behind the real UI. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bg);
+  z-index: -1;
+  opacity: 0.55;
+  filter: saturate(0.85);
+  pointer-events: none;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 25%, transparent) 35%, color-mix(in srgb, var(--bg) 70%, transparent)),
+    radial-gradient(80% 60% at 50% 30%, transparent, color-mix(in srgb, var(--bg) 40%, transparent) 70%, color-mix(in srgb, var(--bg) 85%, transparent));
+}
+
+body.no-backdrop .backdrop {
+  display: none !important;
+}
+
+/* Top menu — flow-specific horizontal navigation. */
+.bu-top-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+body.demo .bu-top-menu {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.bu-top-menu .bu-wordmark {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.bu-top-menu nav {
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.bu-top-menu nav a {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid transparent;
+  transition: color 120ms, border-color 120ms;
+}
+
+.bu-top-menu nav a:hover,
+.bu-top-menu nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.bu-top-menu .bu-account {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Page shell main slot */
+.bu-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.bu-page main {
+  padding: var(--space-6);
+}
+
+/* Demo banner — corner ribbon linking back to index. Hidden during capture. */
+.demo-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  opacity: 0.85;
+}
+
+.demo-banner:hover {
+  opacity: 1;
+}
