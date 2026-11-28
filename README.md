@@ -262,3 +262,7 @@ That's how the same plugin works on a Sotheby's-inspired auction site, a SaaS da
 ## License
 
 MIT © [Eliseo Robles](mailto:eliseo@roblesconsultingllc.com)
+
+---
+
+Built by [Eliseo Robles](https://eliseorobles.com), CTO of [NurivaTech](https://nurivatech.ai). More open-source projects at [eliseorobles.github.io](https://eliseorobles.github.io).
